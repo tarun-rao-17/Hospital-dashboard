@@ -22,7 +22,7 @@ def signup(request):
 
         if form.is_valid() and p_form.is_valid():
 
-            # Check password match
+            
             if form.cleaned_data['password'] != form.cleaned_data['confirm_password']:
                 return render(request, "signup.html", {
                     "form": form,
@@ -49,34 +49,37 @@ def signup(request):
 
 
 def login_user(request):
-    # Redirect authenticated users away from login page
     if request.user.is_authenticated:
         try:
             profile = Profile.objects.get(user=request.user)
-            if profile.user_type == "patient":
-                return redirect("patient_dashboard")
-            else:
-                return redirect("doctor_dashboard")
+            return redirect("patient_dashboard" if profile.user_type == "patient" else "doctor_dashboard")
         except Profile.DoesNotExist:
             return redirect("login")
+
+    selected_type = None
+    username = ""
+
     if request.method == "POST":
-        username = request.POST["username"]
-        password = request.POST["password"]
+        username = request.POST.get("username", "")
+        password = request.POST.get("password", "")
+        selected_type = request.POST.get("user_type")
 
         user = authenticate(username=username, password=password)
-
         if user:
+            try:
+                profile = Profile.objects.get(user=user)
+            except Profile.DoesNotExist:
+                return render(request, "login.html", {"error": "Profile not found for this user.", "selected_type": selected_type, "username": username})
+
+            if selected_type and profile.user_type != selected_type:
+                return render(request, "login.html", {"error": "Selected role does not match this account.", "selected_type": selected_type, "username": username})
+
             login(request, user)
-            profile = Profile.objects.get(user=user)
+            return redirect("patient_dashboard" if profile.user_type == "patient" else "doctor_dashboard")
 
-            if profile.user_type == "patient":
-                return redirect("patient_dashboard")
-            else:
-                return redirect("doctor_dashboard")
+        return render(request, "login.html", {"error": "Invalid username or password", "selected_type": selected_type, "username": username})
 
-        return render(request, "login.html", {"error": "Invalid username or password"})
-
-    return render(request, "login.html")
+    return render(request, "login.html", {"selected_type": selected_type, "username": username})
 
 
 @login_required

@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body class="fade-in glass-page">
+
+<div class="star-bg">
+    <div class="meteor m1 animate"></div>
+    <div class="meteor m2 animate"></div>
+    <div class="meteor m3 animate"></div>
+    <div class="meteor m4 animate"></div>
+</div>
+
+<header class="site-header">
+    <div class="wrap">
+        <h1 class="logo">Health Portal</h1>
+        <nav>
+            
+                <a class="nav-link" href="/signup/">Signup</a>
+            
+        </nav>
+    </div>
+</header>
+
+<main class="container card auth-card">
+    <h2>Login</h2>
+
+    
+        <form method="POST" class="form-grid glass-form">
+        <input type="hidden" name="csrfmiddlewaretoken" value="HFxBW8ak1uoEQlO8mwvnY9g6piaJ2XoxHl8Oc8KdkRHlyoBCQBRmoHTagZqWcX5z">
+        <label>Username
+            <input type="text" name="username" required value="">
+        </label>
+        <label>Password
+            <input type="password" name="password" required>
+        </label>
+
+        <div class="user-type">
+            <div class="label">I am a</div>
+            <ul>
+                <li>
+                    <label class="choice-card">
+                        <input type="radio" name="user_type" value="patient" checked>
+                        <span class="icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5z" fill="currentColor" opacity="0.95"/>
+                                <path d="M4 20c0-3.314 2.686-6 6-6h4c3.314 0 6 2.686 6 6v1H4v-1z" fill="currentColor" opacity="0.85"/>
+                            </svg>
+                        </span>
+                        <span class="text">Patient</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="choice-card">
+                        <input type="radio" name="user_type" value="doctor" >
+                        <span class="icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M20 7h-2v5a3 3 0 11-6 0V7H8v5a6 6 0 0012 0V7z" fill="currentColor" opacity="0.95"/>
+                                <path d="M6 3h2v6H6z" fill="currentColor" opacity="0.85"/>
+                            </svg>
+                        </span>
+                        <span class="text">Doctor</span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="form-actions">
+            <button class="btn glow-btn w-full" type="submit">Login</button>
+        </div>
+    </form>
+
+    <p class="muted">New here? <a href="/signup/">Signup</a></p>
+</main>
+
+</body>
+</html>
+
