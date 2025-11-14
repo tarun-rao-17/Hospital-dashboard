@@ -1,0 +1,25 @@
+# Virtual environment
+venv/
+
+# Media uploads (profile pictures)
+media/
+
+# SQLite DB (optional but recommended)
+db.sqlite3
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment files
+*.env
+
+# VSCode / IDE settings
+.vscode/
+.idea/
+
+# Django static collect folder (if used later)
+staticfiles/
+
+# Misc
+*.log
